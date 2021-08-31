@@ -177,3 +177,6 @@ local c: number = b -- Error: Type 'string' could not be converted into 'number'
 ```
 ## Compatibility with EmmyLua annotations
 EmmyLua comments are completely ignored by the type checker.
+
+## Using Selene and Type checking
+Selene can be used by disabling `robloxLsp.diagnostics.enable`, this will disable diagnostics completely including syntax errors, but it disable type checking.
