@@ -116,7 +116,7 @@ Making read-only fields like this may look wrong, but it actually makes a lot of
 
 In Typescript to define optional fields/parameters, you append the symbol `?` to the end of the key, this is syntax sugar for `type | undefined`, to define readonly fields, you append the keyword `readonly` before the key, like so: `readonly field?: string`, where in Luau to define optional fields you append `?` at the end of the type, like `field: string?`, so the previous example would make sense to be `field: readonly<string>?`.
 
-## Type Predicates (Not implemented yet)
+### Type Predicates (Not implemented yet)
 
 These will be pretty much like in Typescript, and will be implemented after type refinements, the syntax is like this:
 
@@ -132,3 +132,18 @@ function isFish(pet): pet is Fish {
 }
 ```
 These can only be used in return types, and can be converted into `boolean`.
+
+## Type Checking Options
+You can change how type checking works with some options, the can be specified in `robloxLsp.typeChecking.options`.
+
+### ignore-extra-fields (boolean: false)
+When enabled, any extra fields in a table in comparison to another will be allowed, for example:
+```lua
+local t1: {
+    name: string
+}
+local t2: {
+    name: string,
+    age: number
+}
+t1 = t2 -- This gives error if 'ignore-extra-fields' is set to false, otherwise it's accepted.
