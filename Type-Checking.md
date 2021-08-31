@@ -146,4 +146,32 @@ local t2: {
     name: string,
     age: number
 }
-t1 = t2 -- This gives error if 'ignore-extra-fields' is set to false, otherwise it's accepted.
+t1 = t2 -- This gives an error when 'ignore-extra-fields' is set to false, otherwise it's accepted.
+```
+### union-bivariance (boolean: false)
+This was implemented because type refinements are not usable yet. If enabled, when comparing a union type with another type, it will check if it can be converted into that type or vice-versa (A to B or B to A).
+```lua
+local v1: string
+local v2: string | number
+
+v1 = v2 -- This gives an error when 'union-bivariance' is set to false, otherwise it's accepted.
+
+v2 = v1 -- This is always ok.
+```
+Also, when checking it a union contains a field, ignores if it can't be found in other types in the union.
+### infer-instance-from-unknown (boolean: false)
+When enabled, unknown members of Instance classes will be inferred as `Instance`, or `Instance | any` if the type is exactly `Instance`.
+```lua
+-- Here var is of type 'Instance', unless we know the type of `Something`.
+-- If 'infer-instance-from-unknown' is set to false, this gives error if 'Something' is not found.
+local var = game.ReplicatedStorage.Something
+```
+### recursive-get-type (boolean: false)
+When enabled and if the type checking mode is set to non-strict, when getting the explicit type of a variable, if it doesn't have one, the value is checked and successively. This makes non-strict stricter without resorting to more complex type inference. 
+```lua
+local a: string
+
+local b = a
+
+local c: number = b -- Error: Type 'string' could not be converted into 'number'
+```
