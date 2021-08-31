@@ -99,3 +99,15 @@ In other files in your workspace:
 local var: MyType
 var.field = 2 -- Error: Type 'number' could not be converted into 'string'.
 ```
+
+## Syntax Types
+These are used as if they were Luau syntax, to provide features that Luau doesn't support, they aren't actual types but they are compiled into something else when parsing the code.
+### Read-only fields
+When you set the value of a field to `readonly<type>`, the field will be of type `type` and will become read-only. For example:
+```lua
+local var: {
+    field: readonly<string>
+}
+
+var.field = "" -- Error: Field 'field' is read only.
+```
