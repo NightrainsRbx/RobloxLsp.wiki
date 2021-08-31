@@ -134,7 +134,7 @@ function isFish(pet): pet is Fish {
 These can only be used in return types, and can be converted into `boolean`.
 
 ## Type Checking Options
-You can change how type checking works with some options, the can be specified in `robloxLsp.typeChecking.options`.
+You can change how type checking works with some options, they can be specified in `robloxLsp.typeChecking.options`.
 
 ### ignore-extra-fields (boolean: false)
 When enabled, any extra fields in a table in comparison to another will be allowed, for example:
@@ -175,3 +175,5 @@ local b = a
 
 local c: number = b -- Error: Type 'string' could not be converted into 'number'
 ```
+## Compatibility with EmmyLua annotations
+EmmyLua comments are completely ignored by the type checker.
