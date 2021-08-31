@@ -179,4 +179,4 @@ local c: number = b -- Error: Type 'string' could not be converted into 'number'
 EmmyLua comments are completely ignored by the type checker.
 
 ## Using Selene and Type checking
-Selene can be used by disabling `robloxLsp.diagnostics.enable`, this will disable diagnostics completely including syntax errors, but it disable type checking.
+Selene can be used by disabling `robloxLsp.diagnostics.enable`, this will disable diagnostics completely including syntax errors, but it won't disable type checking.
