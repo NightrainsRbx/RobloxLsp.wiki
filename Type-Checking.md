@@ -111,3 +111,7 @@ local var: {
 
 var.field = "" -- Error: Field 'field' is read only.
 ```
+
+Making read-only fields like this may look wrong, but it actually makes a lot of sense in Luau.
+
+In Typescript to define optional fields/parameters, you append the symbol `?` to the end of the key, this is syntax sugar for `type | undefined`, to define readonly fields, you append the keyword `readonly` before the key, like so: `readonly field?: string`, where in Luau to define optional fields you append `?` at the end of the type, like `field: string?`, so the previous example would make sense to be `field: readonly<string>?`.
