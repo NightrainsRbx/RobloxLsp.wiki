@@ -115,3 +115,20 @@ var.field = "" -- Error: Field 'field' is read only.
 Making read-only fields like this may look wrong, but it actually makes a lot of sense in Luau.
 
 In Typescript to define optional fields/parameters, you append the symbol `?` to the end of the key, this is syntax sugar for `type | undefined`, to define readonly fields, you append the keyword `readonly` before the key, like so: `readonly field?: string`, where in Luau to define optional fields you append `?` at the end of the type, like `field: string?`, so the previous example would make sense to be `field: readonly<string>?`.
+
+## Type Predicates (Not implemented yet)
+
+These will be pretty much like in Typescript, and will be implemented after type refinements, the syntax is like this:
+
+```lua
+function isFish(pet): pet.is<Fish>
+    return pet.swim ~= nil
+end
+```
+In Typescript, it would be:
+```ts
+function isFish(pet): pet is Fish {
+    return pet.swim !== undefined;
+}
+```
+These can only be used in return types, and can be converted into `boolean`.
