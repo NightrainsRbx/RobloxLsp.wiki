@@ -79,6 +79,9 @@ Roblox LSP has predefined types for some commonly used third-party libraries, fo
 
 At the moment, Roblox LSP supports:
 * Roact
+* Rodux
+* Promise
+* Roact-Rodux
 * TestEz (only in files ending with `.spec.lua`)
 
 The types for these libraries are sometimes inside a namespace, for example in Roact, there is `Roact.Component`.
