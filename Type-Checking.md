@@ -134,7 +134,7 @@ v1 = v2 -- This gives an error when 'union-bivariance' is set to false, otherwis
 
 v2 = v1 -- This is always ok.
 ```
-Also, when checking it a union contains a field, ignores if it can't be found in other types in the union.
+Also, when checking if a union contains a field, ignores if it can't be found in other types in the union.
 ### infer-instance-from-unknown (boolean: false)
 When enabled, unknown members of Instance classes will be inferred as `Instance`, or `Instance | any` if the type is exactly `Instance`.
 ```lua
