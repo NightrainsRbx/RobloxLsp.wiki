@@ -45,7 +45,7 @@ These are predefined types that can be useful, these types can be shadowed by yo
 
 * `Array<T>`: `{ [number] : T }`
 * `Dictionary<T>`: `{ [string] : T }`
-* `WithMeta<T, M>`: `T, @metatable M`
+* `WithMeta<T, M>`: `T @metatable M`
 * `Readonly<T>`: `T`
 
 The `Readonly<T>` type is just like in Typescript, where it returns `T` with all its fields set to read-only, more about read-only fields later.
