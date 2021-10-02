@@ -7,30 +7,7 @@ There are two modes, strict and non-strict, you can set the mode in `robloxLsp.t
 
 In non-strict mode, the type checker will only check variables whose types can be explicitly known, it's a little bit stricter than Luau official type checking. This is the mode you should use if you want to avoid false positives, and in this mode, the type checker will run faster.
 
-In strict mode, type inference will be performed on variables whose type is unknown, type inference in Roblox LSP is different than in Roblox Studio, the most noticeable example is that the type of parameters in functions are inferred from callbacks, at the time this was written, this works very weirdly in Roblox Studio, they may have their reasons, but I decided to do it like this:
-
-In the following functions, `param` is of type string:
-```lua
-
-local test: (callback: (string) -> nil) -> ()
-
-test(function(param) -- Here param is string.
-end)
-
-local test2: (string) -> nil
-
-test2 = function(param) -- Here too.
-end
-```
-Except in these:
-```lua
-local function func(param) -- Here param is any.
-end
-
-test(func)
-
-test2 = func
-```
+In strict mode, type inference will be performed on variables whose type is unknown, type inference in Roblox LSP is in some parts different than in Roblox Studio.
 
 ### Changing the mode in a file with comments
 In Roblox Studio, you can add at the top of the file `--!strict`, `--!nonstrict` or `--!nocheck` to specify the type inference mode in that file, wherein Roblox LSP this is different.
