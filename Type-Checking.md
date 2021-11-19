@@ -67,7 +67,7 @@ The types for these libraries are sometimes inside a namespace, for example in R
 These types are defined in `.luau` files located in https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/def, if you want to contribute, you can PR your own types or fix errors in others.
 
 ## External Libraries
-If you want to define a type alias that can be used across all your files, you can use external libraries, these are `.lua` files that are loaded by the server, and whose exported type aliases are available across all the workspace, you can define the path of these files in `robloxLsp.workspace.library`, they don't need to be inside your root folder. These files can't reference other files in your workspace, or other external libraries.
+If you want to define a type alias that can be used across all your files, you can use external libraries, these are `.lua` files that are loaded by the server, and whose exported type aliases are available across all the workspace, you can define the path of these files in `robloxLsp.workspace.library`, they don't need to be inside your root folder. These files can't reference other external libraries.
 
 In an `.lua` file set in `robloxLsp.workspace.library`:
 ```lua
