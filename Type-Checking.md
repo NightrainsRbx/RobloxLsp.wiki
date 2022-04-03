@@ -1,6 +1,6 @@
 **Attention: Type checking is currently in BETA and it could lack features, don't use it for serious projects, yet.**
 
-Type checking is heavily based on the official Luau type checking, but it's not completely the same, and it's not intended to be.
+Type checking is heavily based on the official Luau type checking, but it's not completely the same.
 
 ## Type checking mode
 There are two modes, strict and non-strict, you can set the mode in `robloxLsp.typeChecking.mode`, by default is set to `Disabled`, which means that the type checker will not run.
