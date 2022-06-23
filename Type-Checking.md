@@ -46,11 +46,6 @@ These are predefined types that can be useful, these types can be shadowed by yo
 * `Array<T>`: `{ [number] : T }`
 * `Dictionary<T>`: `{ [string] : T }`
 * `WithMeta<T, M>`: `T @metatable M`
-* `Readonly<T>`: `T`
-
-The `Readonly<T>` type is just like in Typescript, where it returns `T` with all its fields set to read-only, more about read-only fields later.
-
-More utility types will be implemented in future updates.
 
 ### Third-Party Libraries
 Roblox LSP has predefined types for some commonly used third-party libraries, for example Roact, it can automatically detect if the module you are requiring is one of those libraries.
@@ -58,7 +53,6 @@ Roblox LSP has predefined types for some commonly used third-party libraries, fo
 At the moment, Roblox LSP supports:
 * Roact
 * Rodux
-* Promise
 * Roact-Rodux
 * TestEz (only in files ending with `.spec.lua`)
 
@@ -80,35 +74,6 @@ In other files in your workspace:
 local var: MyType
 var.field = 2 -- Error: Type 'number' could not be converted into 'string'.
 ```
-
-## Syntax Types
-These are used as if they were Luau syntax, to provide features that Luau doesn't support, they aren't actual types but they are compiled into something else when parsing the code.
-### Read-only fields
-When you set the value of a field to `readonly<type>`, the field will be of type `type` and will become read-only. For example:
-```lua
-local var: {
-    field: readonly<string>
-}
-
-var.field = "" -- Error: Field 'field' is read only.
-```
-
-### Type Predicates (Not implemented yet)
-
-These will be pretty much like in Typescript, and will be implemented after type refinements, the syntax is like this:
-
-```lua
-function isFish(pet): pet.is<Fish>
-    return pet.swim ~= nil
-end
-```
-In Typescript, it would be:
-```ts
-function isFish(pet): pet is Fish {
-    return pet.swim !== undefined;
-}
-```
-These can only be used in return types, and can be converted into `boolean`.
 
 ## Type Checking Options
 You can change how type checking works with some options, they can be specified in `robloxLsp.typeChecking.options`.
