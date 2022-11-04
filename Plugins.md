@@ -8,7 +8,7 @@ Plugins are a powerful feature that can be used to modify how the language serve
 4. Define a global function in the plugin file with the name of an event, it will be called when the event triggers.
 ## Events
 ### OnSetText
-Called before parsing the text of a file into an ast, must return a list of replacements or a string as a complete replacement of the text.
+Called before parsing the text of a file into an ast, must return a list of replacements or a string as a full replacement of the text.
 ```lua
 -- uri - The URI of the source file
 -- text - The source text
@@ -27,26 +27,14 @@ function OnSetText(uri: string, text: string) -> string | {
 ```lua
 function OnSetText(uri, text)
     local diffs = {}
-    diffs[#diffs+1] = {
-        start  = 1,
-        finish = 4,
-        text   = '',
-    }
-
-    for localPos, colonPos, typeName, finish in text:gmatch '()local%s+[%w_]+()%s*%:%s*([%w_]+)()' do
+    for start, path, finish in text:gmatch("()import%(\"(.-)\"%)()") do
         diffs[#diffs+1] = {
-            start  = localPos,
-            finish = localPos - 1,
-            text   = ('---@type %s\n'):format(typeName),
-        }
-        diffs[#diffs+1] = {
-            start  = colonPos,
+            start  = start,
             finish = finish - 1,
-            text   = '',
+            text   = ("require(game.ReplicatedStorage.Libraries[\"%s\"])"):format(path),
         }
     end
-
     return diffs
 end
 ```
-![image](https://github.com/sumneko/vscode-lua/raw/master/images/plugin-diff.gif?raw=true)
+![image](https://user-images.githubusercontent.com/69439321/200087777-40a8aee6-d2da-4a9b-9463-109e0548041d.png)
