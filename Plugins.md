@@ -32,6 +32,6 @@ function OnSetText(uri, text)
     return diffs
 end
 ```
-![image](https://user-images.githubusercontent.com/69439321/200084543-54795962-4a41-41b2-87f9-e07650144e6e.png)
+![image](https://github.com/sumneko/vscode-lua/raw/master/images/plugin-diff.gif?raw=true)
 ## Events
 
