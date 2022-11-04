@@ -8,8 +8,9 @@ Plugins are a powerful feature that can be used to modify how the language serve
 4. Define a global function in the plugin file with the name of an event, it will be called when the event triggers.
 ## Events
 ### OnSetText
+Called before parsing the text of a file into an ast, returns a list of replacements or a complete replacement of the text.
 ```lua
-function OnSetText(uri: string, text: string) -> {
+function OnSetText(uri: string, text: string) -> string | {
     {
         -- The number of bytes at the beginning of the replacement
         start: number,
