@@ -6,10 +6,12 @@ Plugins are a powerful feature that can be used to modify how the language serve
 2. Set `robloxLsp.runtime.plugin` to the path of that file, you can use an absolute or relative path.
 3. For better debugging, set `robloxLsp.develop.enable` to `true`, only use it while developing the plugin.
 4. Define a global function in the plugin file with the name of an event, it will be called when the event triggers.
+
 ## VSCode Extension Location
 - Windows: `%homepath%\.vscode\extensions\nightrains.robloxlsp-X.X.X\`
 - WSL: `\\wsl$\Ubuntu-20.04\home\USERNAME\.vscode-server\extensions\nightrains.robloxlsp-X.X.X\`
 - Linux/MacOS: `~/.vscode/extensions/nightrains.robloxlsp-X.X.X/server/`
+
 ## Events
 ### OnSetText
 Called before parsing the text of a file into an ast, must return a list of replacements or a string as a full replacement of the text.
@@ -43,3 +45,14 @@ function OnSetText(uri, text)
 end
 ```
 ![image](https://user-images.githubusercontent.com/69439321/200087777-40a8aee6-d2da-4a9b-9463-109e0548041d.png)
+### OnCompletion
+Called when triggering a completion suggestion, must return a list of completion items.
+```lua
+-- uri - The URI of the source file
+-- text - The source text
+-- offset - The position in bytes of the cursor
+function OnCompletion(uri: string, text: string, offset: number) -> {CompletionItem}
+```
+`CompletionItem` is a table following this specification https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem
+
+NOTE: The text and offset passed are transformed by OnSetText before OnCompletion is called.
