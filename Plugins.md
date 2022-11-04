@@ -55,6 +55,7 @@ function OnCompletion(uri: string, text: string, offset: number) -> {CompletionI
 ```
 `CompletionItem` is a table following this specification https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem
 
-NOTE: The text and offset passed may be transformed by OnSetText before OnCompletion is called.
+NOTE: The `text` and `offset` passed may be transformed by `OnSetText` before `OnCompletion` is called.
 
 If `robloxLsp.develop.enable` is enabled, errors will the outputted to `extension\server\log\diffed.lua`
+#### Example
