@@ -6,7 +6,21 @@ Plugins are a powerful feature that can be used to modify how the language serve
 2. Set `robloxLsp.runtime.plugin` to the path of that file, you can use an absolute or relative path.
 3. For better debugging, set `robloxLsp.develop.enable` to `true`, only use it while developing the plugin.
 4. Define a global function in the plugin file with the name of an event, it will be called when the event triggers.
-## Example
+## Events
+### OnSetText
+```lua
+function OnSetText(uri: string, text: string) -> {
+    {
+        -- The number of bytes at the beginning of the replacement
+        start: number,
+        -- The number of bytes at the end of the replacement
+        finish: number,
+        -- Text replacement
+        text: string
+    }
+}
+```
+### Example
 ```lua
 function OnSetText(uri, text)
     local diffs = {}
@@ -33,5 +47,3 @@ function OnSetText(uri, text)
 end
 ```
 ![image](https://github.com/sumneko/vscode-lua/raw/master/images/plugin-diff.gif?raw=true)
-## Events
-
