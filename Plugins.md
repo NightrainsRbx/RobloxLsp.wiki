@@ -20,7 +20,7 @@ function OnSetText(uri: string, text: string) -> {
     }
 }
 ```
-### Example
+#### Example
 ```lua
 function OnSetText(uri, text)
     local diffs = {}
