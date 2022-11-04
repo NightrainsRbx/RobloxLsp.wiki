@@ -6,6 +6,10 @@ Plugins are a powerful feature that can be used to modify how the language serve
 2. Set `robloxLsp.runtime.plugin` to the path of that file, you can use an absolute or relative path.
 3. For better debugging, set `robloxLsp.develop.enable` to `true`, only use it while developing the plugin.
 4. Define a global function in the plugin file with the name of an event, it will be called when the event triggers.
+## VSCode Extension Location
+- Windows: `%homepath%\.vscode\extensions\nightrains.robloxlsp-X.X.X\`
+- WSL: `\\wsl$\Ubuntu-20.04\home\USERNAME\.vscode-server\extensions\nightrains.robloxlsp-X.X.X\`
+- Linux/MacOS: `~/.vscode/extensions/nightrains.robloxlsp-X.X.X/server/`
 ## Events
 ### OnSetText
 Called before parsing the text of a file into an ast, must return a list of replacements or a string as a full replacement of the text.
@@ -23,16 +27,17 @@ function OnSetText(uri: string, text: string) -> string | {
     }
 }
 ```
+If `robloxLsp.develop.enable` is enabled, the result will the outputted to `extension\server\log\diffed.lua`
 #### Example
 ```lua
 function OnSetText(uri, text)
     local diffs = {}
     for start, path, finish in text:gmatch("()import%(\"(.-)\"%)()") do
-        diffs[#diffs+1] = {
+        table.insert(diffs, {
             start  = start,
             finish = finish - 1,
             text   = ("require(game.ReplicatedStorage.Libraries[\"%s\"])"):format(path),
-        }
+        })
     end
     return diffs
 end
