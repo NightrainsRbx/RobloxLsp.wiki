@@ -278,6 +278,8 @@ A file handle to the stderr.
 ```lua
 process.stderr: file
 ```
+The `file` object is the same as the one used by the `io` library.
+
 ## Traverse the AST and getting type info.
 If you want to make more complex and precise plugins, you need to look into [core.guide](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/guide.lua) to traverse the AST and [vm](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/vm/init.lua) for looking into the type inference. You may also use [find-source](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/find-source.lua).
 
@@ -304,6 +306,6 @@ Returns a list of inferred fields definitions or type definitions.
 -- deep parameter must be 0
 function vm.getFields(source: AstNode, deep: number) -> {AstNode | TypeDef}
 ```
-For checking the type inference of a function returns, you would have to search the returns in the AstNode or the TypeDef and use the functions above.
+For checking the type of function returns, you would have to search the returns in the AstNode or the TypeDef and use the functions above.
 
 `TypeDef` represent Luau types in an AST-like structure.
