@@ -87,7 +87,7 @@ end
 ```
 ![x](https://user-images.githubusercontent.com/69439321/200091274-922d6760-a7fc-4405-a30f-80e965865652.gif)
 ## API
-Some functions you can use when making a plugin, these are not all the functions and libraries you can use, but you have full access to the language [server](https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/script).
+Some functions you can use when making a plugin, the full language [server](https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/script) can accessed via plugins.
 
 Use `local module = require("name")`
 ### log (global)
