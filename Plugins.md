@@ -311,6 +311,6 @@ Returns a list of inferred fields definitions or type definitions.
 -- deep parameter must be 0
 function vm.getFields(source: AstNode, deep: number) -> {AstNode | TypeDef}
 ```
-For checking the type of function returns, you would have to search the returns in the AstNode or the TypeDef and use the functions above.
+For checking the type of function returns, search the returns in the AstNode or the TypeDef of the function and use the functions above.
 
 `TypeDef` represent Luau types in an AST-like structure.
