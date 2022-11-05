@@ -53,9 +53,28 @@ Called when triggering a completion suggestion, must return a list of completion
 -- offset - The position in bytes of the cursor
 function OnCompletion(uri: string, text: string, offset: number) -> {CompletionItem}
 ```
-`CompletionItem` is a table following this specification https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem
+`CompletionItem` is a table following this format https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItem
 
 NOTE: The `text` and `offset` passed may be transformed by `OnSetText` before `OnCompletion` is called.
 
 If `robloxLsp.develop.enable` is enabled, errors will the outputted to `extension\server\log\diffed.lua`
 #### Example
+```lua
+function OnCompletion(uri, text, offset)
+    local items = {}
+    if text:sub(0, offset):match("createElement%(\"$") then
+        table.insert(items, {
+            kind = 13,
+            label = "Frame",
+            detail = "Insert Frame"
+        })
+        table.insert(items, {
+            kind = 13,
+            label = "TextButton",
+            detail = "Insert TextButton"
+        })
+    end
+    return items
+end
+```
+![x](https://user-images.githubusercontent.com/69439321/200091274-922d6760-a7fc-4405-a30f-80e965865652.gif)
