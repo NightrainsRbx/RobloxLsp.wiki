@@ -278,3 +278,32 @@ A file handle to the stderr.
 ```lua
 process.stderr: file
 ```
+## Traverse the AST and getting type info.
+If you want to make more complex and precise plugins, you only need to look into [core.guide](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/guide.lua) to traverse the AST and [vm](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/vm/init.lua) for looking into the type inference.
+
+The arguments for `vm` are nodes of the AST. The most important functions are:
+
+Returns a list of inferred types with the type as a string and the source, including Luau types.
+```lua
+-- deep parameter must be 0
+function vm.getInfers(source: AstNode, deep: number) -> {
+    {
+        type: string,
+        level: number,
+        source: AstNode | TypeDef
+    }
+}
+```
+Returns a list of definitions in the AST or type definitions.
+```lua
+-- deep parameter must be 0
+function vm.getDefs(source: AstNode, deep: number) -> {AstNode | TypeDef}
+```
+Returns a list of inferred fields definitions or type definitions.
+```lua
+-- deep parameter must be 0
+function vm.getFields(source: AstNode, deep: number) -> {AstNode | TypeDef}
+```
+For checking the type inference of a function returns, you would have to search the returns in the AstNode or the TypeDef and use the functions above.
+
+`TypeDef` represent Luau types in an AST-like structure.
