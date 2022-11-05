@@ -33,9 +33,7 @@ Built-in types in Roblox LSP are also different than in Roblox Studio.
 
 ### Primitive Types
 
-There are primitive types like `string`, `number`, `boolean`, `thread`, `nil`, and `userdata`, these are just like in Roblox Studio.
-
-Another primitive type is `symbol`, which is a type that can't be inferred from literals, it works pretty much like Typescript `symbol`, but it's not a unique symbol (meaning that is not tied to its declaration).
+There are primitive types like `string`, `number`, `boolean`, `thread`, and `nil`, these are just like in Roblox Studio.
 
 `function` and `table` also exist but they are for internal use, these two represent "any function" and "any table" respectively.
 
@@ -43,8 +41,6 @@ Another primitive type is `symbol`, which is a type that can't be inferred from 
 
 These are predefined types that can be useful, these types can be shadowed by your own type aliases:
 
-* `Array<T>`: `{ [number] : T }`
-* `Dictionary<T>`: `{ [string] : T }`
 * `WithMeta<T, M>`: `T @metatable M`
 
 ### Third-Party Libraries
@@ -56,9 +52,9 @@ At the moment, Roblox LSP supports:
 * Roact-Rodux
 * TestEz (only in files ending with `.spec.lua`)
 
-The types for these libraries are sometimes inside a namespace, for example in Roact, there is `Roact.Component`.
+The types for these libraries are sometimes inside a namespace, for example for Roact, there is `Roact.Component`.
 
-These types are defined in `.luau` files located in https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/def, if you want to contribute, you can PR your own types or fix errors in others.
+These types are defined in `.luau` files located in https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/def.
 
 ## External Libraries
 If you want to define a type alias that can be used across all your files, you can use external libraries, these are `.lua` files that are loaded by the server, and whose exported type aliases are available across all the workspace, you can define the path of these files in `robloxLsp.workspace.library`, they don't need to be inside your root folder. These files can't reference other external libraries.
