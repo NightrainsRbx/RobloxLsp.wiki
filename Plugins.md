@@ -313,4 +313,4 @@ function vm.getFields(source: AstNode, deep: number) -> {AstNode | TypeDef}
 ```
 For checking the type of function returns, search the returns in the AstNode or the TypeDef of the function and use the functions above.
 
-`TypeDef` represent Luau types in an AST-like structure.
+`TypeDef` are Luau types in an AST-like structure.
