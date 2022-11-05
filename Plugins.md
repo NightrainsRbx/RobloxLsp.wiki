@@ -98,7 +98,7 @@ Sends a notification to the client, for specifications check: https://microsoft.
 
 You can use `"window/logMessage"` to log directly to the output, check the specification [here](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#window_logMessage).
 ```lua
-function proto.notify(name: string, params: table) -> void
+function proto.notify(method: string, params: table) -> void
 ```
 ### proto.define
 Enums for [CompletionItemKind](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItemKind)
