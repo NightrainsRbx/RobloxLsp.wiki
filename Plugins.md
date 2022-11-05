@@ -84,6 +84,7 @@ end
 ```
 ![x](https://user-images.githubusercontent.com/69439321/200091274-922d6760-a7fc-4405-a30f-80e965865652.gif)
 ## Useful API
+Some functions you can use when making a plugin, these are not all the functions and libraries you can use, you have complete access to the language [server](https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/script).
 ### log (global)
 Appends text to the log file for your workspace located at `extension\server\log\`.
 ```lua
@@ -117,6 +118,42 @@ function files.getOriginText(uri: string) -> string?
 Returns the AST of the file, or nil if the file has not been loaded.
 ```lua
 function files.getAst(uri: string) -> Ast?
+```
+### parser
+Returns an array of all lines of a string. Call it with a colon.
+```lua
+function parser:lines(text: string) -> {string}
+```
+Returns the row and column of a byte position in a string.
+```lua
+function parser.calcline.rowcol(text: string, position: number) -> (number, number)
+```
+
+### library.rbxlibs
+Similar to `Instance:IsA()`
+```lua
+function rbxlibs.isA(className: string, otherClass: string) -> boolean
+```
+A set of all Roblox Instance class names.
+```lua
+rbxlibs.ClassNames: {[string]: true}
+```
+A set of all Roblox Services names
+```lua
+rbxlibs.Services: {[string]: true}
+```
+A set of all creatable instances class names.
+```lua
+rbxlibs.CreatableInstances: {[string]: true}
+```
+The full Roblox [API Dump](https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/api) with DataTypes included.
+```lua
+rbxlibs.Api: table
+```
+### library.rojo
+A map of all scripts found in the rojo project, the format is the full name of the script as the key, i.e. "ServerScriptService.Script", and the absolute path string of the source file as the value.
+```lua
+rojo.SourceMap: {[string]: string}
 ```
 ### utility
 Converts a table into a readable string.
@@ -175,7 +212,7 @@ Gets the relative path to another path.
 function fs.relative(path: path, base: path) -> path
 ```
 ### path (object)
-Returns the name of a file/directory with the extension.
+Returns the name of the file/directory with the extension.
 ```lua
 function path:filename() -> path
 ```
