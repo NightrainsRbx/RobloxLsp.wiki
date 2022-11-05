@@ -184,7 +184,7 @@ function json.encode(table: table) -> string
 ```
 
 ### library.rojo
-A map of all scripts found in the rojo project, the format is the full name of the script as the key, i.e. "ServerScriptService.Script", and the absolute path string of the source file as the value.
+A map of all scripts found in the rojo project, the format is the full name of the instance as the key, i.e. "ServerScriptService.Script", and the absolute path string of the source file as the value.
 ```lua
 rojo.SourceMap: {[string]: string}
 ```
