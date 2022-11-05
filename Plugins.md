@@ -89,7 +89,7 @@ end
 ## Useful API
 Some functions you can use when making a plugin, these are not all the functions and libraries you can use, but you have full access to the language [server](https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/script).
 
-Use `local lib = require("name")`
+Use `local module = require("name")`
 ### log (global)
 Appends text to the log file for your workspace located at `extension\server\log\`.
 ```lua
