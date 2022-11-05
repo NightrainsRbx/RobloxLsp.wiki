@@ -278,7 +278,7 @@ A file handle to the stderr.
 ```lua
 process.stderr: file
 ```
-The `file` object is the same as the one used by the `io` library.
+The `file` object is the same as the one used by the standard `io` library.
 
 ## Traverse the AST and getting type info.
 If you want to make more complex and precise plugins, you need to look into [core.guide](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/guide.lua) to traverse the AST and [vm](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/vm/init.lua) for looking into the type inference. You may also use [find-source](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/find-source.lua).
