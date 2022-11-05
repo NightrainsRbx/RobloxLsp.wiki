@@ -150,11 +150,6 @@ The full Roblox [API Dump](https://github.com/NightrainsRbx/RobloxLsp/tree/maste
 ```lua
 rbxlibs.Api: table
 ```
-### library.rojo
-A map of all scripts found in the rojo project, the format is the full name of the script as the key, i.e. "ServerScriptService.Script", and the absolute path string of the source file as the value.
-```lua
-rojo.SourceMap: {[string]: string}
-```
 ### utility
 Converts a table into a readable string.
 ```lua
@@ -181,6 +176,16 @@ function json.decode(content: string) -> string
 Converts a table into a JSON string.
 ```lua
 function json.encode(table: table) -> string
+```
+
+### library.rojo
+A map of all scripts found in the rojo project, the format is the full name of the script as the key, i.e. "ServerScriptService.Script", and the absolute path string of the source file as the value.
+```lua
+rojo.SourceMap: {[string]: string}
+```
+Returns the path to the rojo executable.
+```lua
+function rojo:getRojoPath() -> path | string
 ```
 ### bee.filesystem
 Returns the root path of the current workspace.
@@ -235,4 +240,41 @@ function path:__string() -> string
 Returns the path with another path appended. Usage: `local new = path / name`
 ```lua
 function path:__div(other: path | string) -> path
+```
+### bee.subprocess
+Opens a program in a separate process and returns a handle for reading/writing to the process's stdout/stdin/stderr. If fails returns nil and an error message.
+
+It may not recognize the PATH env variable, in that case, you would have to manually find the executable using `os.getenv("PATH")` and the `bee.filesystem` library.
+```lua
+-- args - A table with the path of the executable followed by the arguments and optional fields.
+function sp.spawn(
+    args: {
+        ...string,
+        cwd: path?,
+        stdin: boolean?,
+        stdout: boolean?,
+        stderr: boolean?
+    }
+) -> (process?, string)
+```
+### process (object)
+Wait for the process, may yield indefinitely.
+```lua
+function process:wait() -> void
+```
+Kills the process.
+```lua
+function process:kill() -> void
+```
+A file handle to the stdout.
+```lua
+process.stdout: file
+```
+A file handle to the stdin.
+```lua
+process.stdin: file
+```
+A file handle to the stderr.
+```lua
+process.stderr: file
 ```
