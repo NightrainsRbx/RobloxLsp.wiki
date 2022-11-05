@@ -306,7 +306,7 @@ Returns a list of definitions in the AST or type definitions.
 -- deep parameter must be 0
 function vm.getDefs(source: AstNode, deep: number) -> {AstNode | TypeDef}
 ```
-Returns a list of inferred fields definitions or type definitions.
+Returns a list of inferred fields AST definitions or type definitions.
 ```lua
 -- deep parameter must be 0
 function vm.getFields(source: AstNode, deep: number) -> {AstNode | TypeDef}
