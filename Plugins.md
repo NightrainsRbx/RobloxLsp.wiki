@@ -83,15 +83,27 @@ end
 ![x](https://user-images.githubusercontent.com/69439321/200091274-922d6760-a7fc-4405-a30f-80e965865652.gif)
 ## Useful API
 ### log (global)
-Writes to the log file for your workspace located at `extension\server\log\`
+Writes to the log file for your workspace located at `extension\server\log\`.
 ```lua
 function log.debug(...: string) -> void
 ```
-### proto.proto
-
+### proto
 Sends a notification to the client, for specifications check: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/
 
 An useful notification is `"window/logMessage"` which can be used to log directly to the output, check the specification [here](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#window_logMessage).
 ```lua
 function proto.notify(name: string, params: table) -> void
+```
+### files
+Returns the text of a file, or nil if the file has not been loaded.
+```lua
+function files.getText(uri: string) -> string?
+```
+Same as `files.getText`, but without the changes made by `OnSetText`.
+```lua
+function files.getOriginText(uri: string) -> string?
+```
+Returns the AST of the file, or nil if the file has not been loaded.
+```lua
+function files.getAst(uri: string) -> Ast?
 ```
