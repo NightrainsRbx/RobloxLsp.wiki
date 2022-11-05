@@ -123,7 +123,7 @@ Returns the AST of the file, or nil if the file has not been loaded.
 function files.getAst(uri: string) -> Ast?
 ```
 ### parser
-Returns an array of all lines of a string. Call it with a colon.
+Returns an list of all lines in a string. Call it with a colon.
 ```lua
 function parser:lines(text: string) -> {string}
 ```
