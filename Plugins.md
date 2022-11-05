@@ -176,7 +176,7 @@ function uri.decode(uri: string) -> string
 ### json
 Converts a JSON string into a table.
 ```lua
-function json.decode(content: string) -> string
+function json.decode(content: string) -> table
 ```
 Converts a table into a JSON string.
 ```lua
