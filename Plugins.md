@@ -12,6 +12,9 @@ Plugins are a powerful feature that can be used to modify how the language serve
 - WSL: `\\wsl$\Ubuntu-20.04\home\USERNAME\.vscode-server\extensions\nightrains.robloxlsp-X.X.X\`
 - Linux/MacOS: `~/.vscode/extensions/nightrains.robloxlsp-X.X.X/server/`
 
+## Important
+Do not use `print` for debugging, check `Useful API` below for ways to log text.
+
 ## Events
 ### OnSetText
 Called before parsing the text of a file into an ast, must return a list of replacements or a string as a full replacement of the text.
