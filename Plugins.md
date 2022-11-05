@@ -118,6 +118,33 @@ Returns the AST of the file, or nil if the file has not been loaded.
 ```lua
 function files.getAst(uri: string) -> Ast?
 ```
+### utility
+Converts a table into a readable string.
+```lua
+function utility.dump(table: table) -> string
+```
+Returns the content of a file, or nil if the file doesn't exists.
+```lua
+function utility.loadFile(path: string | path) -> string?
+```
+### file-uri
+Converts a path string into an URI
+```lua
+function uri.encode(path: string) -> string
+```
+Converts an URI into a path string.
+```lua
+function uri.decode(uri: string) -> string
+```
+### json
+Converts a JSON string into a table.
+```lua
+function json.decode(content: string) -> string
+```
+Converts a table into a JSON string.
+```lua
+function json.encode(table: table) -> string
+```
 ### bee.filesystem
 Returns the root path of the current workspace.
 ```lua
@@ -138,4 +165,12 @@ function fs.is_directory(path: path) -> boolean
 Returns an iterator for the files inside a directory, similar to `pairs`.
 ```lua
 function fs.pairs(path: path) -> function
+```
+Gets the absolute path.
+```lua
+function fs.absolute(path: path) -> path
+```
+Gets the relative path to another path.
+```lua
+function fs.relative(path: path, base: path) -> path
 ```
