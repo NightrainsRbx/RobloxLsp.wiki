@@ -286,7 +286,7 @@ process.stderr: file
 The `file` object is the same as the one used by the standard `io` library.
 
 ## Traverse the AST and getting type info.
-Most people won't need to use the AST or type inference, but if you want to make more complex and precise plugins, you have to look into [core.guide](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/guide.lua) to traverse the AST and [vm](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/vm/init.lua) for looking into the type inference. You may also use [find-source](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/find-source.lua).
+Most people won't need to use the AST or type inference, but if you want to make more complex or precise plugins, you have to look into [core.guide](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/guide.lua) to traverse the AST and [vm](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/vm/init.lua) for looking into the type inference. You may also use [find-source](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/find-source.lua).
 
 The arguments for `vm` are nodes of the AST. The most important functions are:
 
