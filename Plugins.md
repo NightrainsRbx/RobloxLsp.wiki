@@ -279,7 +279,7 @@ A file handle to the stderr.
 process.stderr: file
 ```
 ## Traverse the AST and getting type info.
-If you want to make more complex and precise plugins, you only need to look into [core.guide](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/guide.lua) to traverse the AST and [vm](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/vm/init.lua) for looking into the type inference.
+If you want to make more complex and precise plugins, you need to look into [core.guide](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/guide.lua) to traverse the AST and [vm](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/vm/init.lua) for looking into the type inference. You may also use [find-source](https://github.com/NightrainsRbx/RobloxLsp/blob/master/server/script/core/find-source.lua).
 
 The arguments for `vm` are nodes of the AST. The most important functions are:
 
