@@ -82,3 +82,8 @@ end
 ```
 ![x](https://user-images.githubusercontent.com/69439321/200091274-922d6760-a7fc-4405-a30f-80e965865652.gif)
 ## Useful API
+### log (global)
+Writes to the log file for your workspace located at `extension\server\log\`
+```lua
+function log.debug(...: string) -> void
+```
