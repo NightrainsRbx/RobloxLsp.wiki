@@ -97,13 +97,13 @@ You can use `"window/logMessage"` to log directly to the output, check the speci
 function proto.notify(name: string, params: table) -> void
 ```
 ### proto.define
-Enum for [CompletionItemKind](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItemKind)
+Enums for [CompletionItemKind](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItemKind)
 ```lua
-define.MessageType: table
+define.CompletionItemKind: {[string]: number}
 ```
-Enum for [MessageType](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#messageType)
+Enums for [MessageType](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#messageType)
 ```lua
-define.MessageType: table
+define.MessageType: {[string]: number}
 ```
 ### files
 Returns the text of a file, or nil if the file has not been loaded.
@@ -173,4 +173,29 @@ function fs.absolute(path: path) -> path
 Gets the relative path to another path.
 ```lua
 function fs.relative(path: path, base: path) -> path
+```
+### path (object)
+Returns the name of a file/directory with the extension.
+```lua
+function path:filename() -> path
+```
+Returns the stem of the file (The name without the extension). 
+```lua
+function path:stem() -> path
+```
+Returns the extension of the file.
+```lua
+function path:extension() -> path
+```
+Returns the path of the file/directory's parent.
+```lua
+function path:parent_path() -> path
+```
+Converts the path object into a string.
+```lua
+function path:__string() -> string
+```
+Returns the path with another path appended. Usage: `local new = path / name`
+```lua
+function path:__div(other: path | string) -> path
 ```
