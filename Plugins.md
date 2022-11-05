@@ -51,7 +51,8 @@ function OnSetText(uri, text)
     return diffs
 end
 ```
-![image](https://user-images.githubusercontent.com/69439321/200087777-40a8aee6-d2da-4a9b-9463-109e0548041d.png)
+![x](https://user-images.githubusercontent.com/69439321/200104589-0030f9e0-805d-46f3-913c-1e9308586596.gif)
+
 ### OnCompletion
 Called when triggering a completion suggestion, must return a list of completion items. Completion suggestions are cached and thus are not triggered every key stroke. 
 ```lua
@@ -86,7 +87,7 @@ end
 ```
 ![x](https://user-images.githubusercontent.com/69439321/200091274-922d6760-a7fc-4405-a30f-80e965865652.gif)
 ## Useful API
-Some functions you can use when making a plugin, these are not all the functions and libraries you can use, but you have complete access to the language [server](https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/script).
+Some functions you can use when making a plugin, these are not all the functions and libraries you can use, but you have full access to the language [server](https://github.com/NightrainsRbx/RobloxLsp/tree/master/server/script).
 ### log (global)
 Appends text to the log file for your workspace located at `extension\server\log\`.
 ```lua
