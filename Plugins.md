@@ -19,7 +19,9 @@ You can append `---@module path.to.file` above a variable to get IntelliSense fr
 
 ## Events
 ### OnSetText
-Changes the text that the language server reads from a file, called before parsing the text of a file into an ast, must return a list of replacements or a string as a full replacement of the text.
+Changes the text that the language server reads from a file, called before parsing the text of a file into an Ast, must return a list of replacements or a string as a full replacement of the text.
+
+Roblox LSP calculates the differences for offsetting the Ast to accommodate it to the original source text.
 ```lua
 -- uri - The URI of the source file
 -- text - The source text
