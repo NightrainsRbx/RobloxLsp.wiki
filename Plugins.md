@@ -87,3 +87,11 @@ Writes to the log file for your workspace located at `extension\server\log\`
 ```lua
 function log.debug(...: string) -> void
 ```
+### proto.proto
+
+Sends a notification to the client, for specifications check: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/
+
+An useful notification is `"window/logMessage"` which can be used to log directly to the output, check the specification [here](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#window_logMessage).
+```lua
+function proto.notify(name: string, params: table) -> void
+```
