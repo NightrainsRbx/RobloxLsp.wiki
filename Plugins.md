@@ -46,7 +46,7 @@ end
 ```
 ![image](https://user-images.githubusercontent.com/69439321/200087777-40a8aee6-d2da-4a9b-9463-109e0548041d.png)
 ### OnCompletion
-Called when triggering a completion suggestion, must return a list of completion items. Completion suggestions are not triggered every stroke. 
+Called when triggering a completion suggestion, must return a list of completion items. Completion suggestions are not triggered every key stroke. 
 ```lua
 -- uri - The URI of the source file
 -- text - The source text
