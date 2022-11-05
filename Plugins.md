@@ -94,6 +94,15 @@ An useful notification is `"window/logMessage"` which can be used to log directl
 ```lua
 function proto.notify(name: string, params: table) -> void
 ```
+### proto.define
+Enum for CompletionItemKind
+```ts
+enum define.CompletionItemKind
+```
+Enum for MessageType
+```ts
+enum define.MessageType
+```
 ### files
 Returns the text of a file, or nil if the file has not been loaded.
 ```lua
