@@ -95,11 +95,11 @@ An useful notification is `"window/logMessage"` which can be used to log directl
 function proto.notify(name: string, params: table) -> void
 ```
 ### proto.define
-Enum for CompletionItemKind
+Enum for [CompletionItemKind](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItemKind)
 ```ts
 enum define.CompletionItemKind
 ```
-Enum for MessageType
+Enum for [MessageType](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#messageType)
 ```ts
 enum define.MessageType
 ```
