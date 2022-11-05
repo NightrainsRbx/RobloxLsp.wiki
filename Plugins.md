@@ -85,25 +85,25 @@ end
 ![x](https://user-images.githubusercontent.com/69439321/200091274-922d6760-a7fc-4405-a30f-80e965865652.gif)
 ## Useful API
 ### log (global)
-Writes to the log file for your workspace located at `extension\server\log\`.
+Appends text to the log file for your workspace located at `extension\server\log\`.
 ```lua
 function log.debug(...: string) -> void
 ```
 ### proto
 Sends a notification to the client, for specifications check: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/
 
-An useful notification is `"window/logMessage"` which can be used to log directly to the output, check the specification [here](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#window_logMessage).
+You can use `"window/logMessage"` to log directly to the output, check the specification [here](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#window_logMessage).
 ```lua
 function proto.notify(name: string, params: table) -> void
 ```
 ### proto.define
 Enum for [CompletionItemKind](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItemKind)
 ```lua
-define.MessageType: enum
+define.MessageType: table
 ```
 Enum for [MessageType](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#messageType)
 ```lua
-define.MessageType: enum
+define.MessageType: table
 ```
 ### files
 Returns the text of a file, or nil if the file has not been loaded.
