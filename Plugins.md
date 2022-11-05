@@ -12,8 +12,10 @@ Plugins are a powerful feature that can be used to modify how the language serve
 - WSL: `\\wsl$\Ubuntu-20.04\home\USERNAME\.vscode-server\extensions\nightrains.robloxlsp-X.X.X\`
 - Linux/MacOS: `~/.vscode/extensions/nightrains.robloxlsp-X.X.X/server/`
 
-## Important
-Do not use `print` for logging, check `Useful API` below for methods for logging text.
+## Recommendations
+Do not use `print`, `os.execute` or the `io` library, check `Useful API` below for alternative methods.
+
+You can append `---@module path.to.file` above a variable to get IntelliSense from a module.
 
 ## Events
 ### OnSetText
@@ -96,12 +98,12 @@ function proto.notify(name: string, params: table) -> void
 ```
 ### proto.define
 Enum for [CompletionItemKind](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#completionItemKind)
-```ts
-enum define.CompletionItemKind
+```lua
+define.MessageType: enum
 ```
 Enum for [MessageType](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#messageType)
-```ts
-enum define.MessageType
+```lua
+define.MessageType: enum
 ```
 ### files
 Returns the text of a file, or nil if the file has not been loaded.
@@ -115,4 +117,25 @@ function files.getOriginText(uri: string) -> string?
 Returns the AST of the file, or nil if the file has not been loaded.
 ```lua
 function files.getAst(uri: string) -> Ast?
+```
+### bee.filesystem
+Returns the root path of the current workspace.
+```lua
+function fs.current_path() -> path
+```
+Creates a path object from a string.
+```lua
+function fs.path(path: string) -> path
+```
+Checks if a file/directory exists.
+```lua
+function fs.exists(path: path) -> boolean
+```
+Checks if a path points to a directory.
+```lua
+function fs.is_directory(path: path) -> boolean
+```
+Returns an iterator for the files inside a directory, similar to `pairs`.
+```lua
+function fs.pairs(path: path) -> function
 ```
