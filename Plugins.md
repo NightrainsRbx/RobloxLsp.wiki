@@ -290,7 +290,7 @@ Most people won't need to use the AST or type inference, but if you want to make
 
 The arguments for `vm` are nodes of the AST. The most important functions are:
 
-Returns a list of inferred types with the type as a string and the source, including Luau types.
+Returns a list of inferred types of an AstNode with the Luau type as a string and its source, including Luau types.
 ```lua
 -- deep parameter must be 0
 function vm.getInfers(source: AstNode, deep: number) -> {
@@ -301,12 +301,12 @@ function vm.getInfers(source: AstNode, deep: number) -> {
     }
 }
 ```
-Returns a list of definitions in the AST or type definitions.
+Returns a list of definitions in the AST or type definitions of an AstNode.
 ```lua
 -- deep parameter must be 0
 function vm.getDefs(source: AstNode, deep: number) -> {AstNode | TypeDef}
 ```
-Returns a list of inferred fields AST definitions or type definitions.
+Returns a list of inferred fields AST definitions or type definitions of an AstNode.
 ```lua
 -- deep parameter must be 0
 function vm.getFields(source: AstNode, deep: number) -> {AstNode | TypeDef}
