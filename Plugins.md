@@ -13,7 +13,7 @@ Plugins are a powerful feature that can be used to modify how the language serve
 - Linux/MacOS: `~/.vscode/extensions/nightrains.robloxlsp-X.X.X/server/`
 
 ## Important
-Do not use `print` for debugging, check `Useful API` below for methods for logging text.
+Do not use `print` for logging, check `Useful API` below for methods for logging text.
 
 ## Events
 ### OnSetText
